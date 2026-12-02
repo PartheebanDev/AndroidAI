@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "486206038863",
+    "project_id": "androidai-ce55c",
+    "storage_bucket": "androidai-ce55c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:486206038863:android:ca045477cc5dd1278b5b3a",
+        "android_client_info": {
+          "package_name": "com.parthee.cleanarchitecture"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCrAz3kBM0o5WAE61OOUunllRuukHtyGHk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
