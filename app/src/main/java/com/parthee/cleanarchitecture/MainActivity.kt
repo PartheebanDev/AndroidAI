@@ -9,7 +9,7 @@ import com.google.firebase.appcheck.appCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.google.firebase.initialize
-import com.parthee.cleanarchitecture.ui.AiChatScreen
+import com.parthee.cleanarchitecture.sampler.SamplingPlaygroundScreen
 import com.parthee.cleanarchitecture.ui.theme.CleanArchitectureTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CleanArchitectureTheme {
-                AiChatScreen()
+                SamplingPlaygroundScreen()
             }
         }
     }
