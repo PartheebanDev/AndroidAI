@@ -1,34 +1,47 @@
-# Add Sampling Playground Feature
+# Implementation Plan - Roast My Code Feature
 
-Implement an interactive "Sampling playground" screen in Jetpack Compose, backed by a deterministic `Sampler` utility and a ViewModel, accompanied by unit tests.
+Build an interactive "Roast My Code" screen in Jetpack Compose using Firebase AI Logic, allowing users to roast Kotlin code snippets with different styles (Plain, Persona, Persona + Examples), view structured cards with animated color-coded scores, and share card screenshots via `FileProvider`.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> This feature runs entirely offline locally without making any AI model calls. It demonstrates LLM sampling parameters (Temperature, Top-K, and Top-P nucleus sampling) using candidate next words for the sentence: *"The best thing about Android is that it's \_\_\_"*.
+> This plan includes setting up a `FileProvider` in `AndroidManifest.xml` and `res/xml/file_paths.xml` to securely share rendered card images via the Android share sheet.
 
 ## Proposed Changes
 
-### [New Component: Sampling Playground]
+### [New Component: Roast My Code]
 
-#### [NEW] [Sampler.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/sampler/Sampler.kt)
-- Implements scoring (`Map<String, Double>`), temperature scaling (`probabilities`), shortlist filtering (`shortlist` with Top-K and Top-P), and weighted sampling (`pick`).
+#### [NEW] [Prompts.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/Prompts.kt)
+- Defines custom `persona` and `examples` strings instructing the model to output strictly in the format:
+  ```text
+  Roast: [savage feedback]
+  Fix: [corrected code]
+  Score: [0-10]
+  ```
 
-#### [NEW] [SamplingPlaygroundViewModel.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/sampler/SamplingPlaygroundViewModel.kt)
-- Manages state for Temperature, Top-K, Top-P, and pick statistics using `StateFlow`.
+#### [NEW] [RoastModel.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/RoastModel.kt)
+- Defines `enum class Style { PLAIN, PERSONA, EXAMPLES }` and `modelFor(style: Style): GenerativeModel` configuring system instructions based on style.
 
-#### [NEW] [SamplingPlaygroundScreen.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/sampler/SamplingPlaygroundScreen.kt)
-- Jetpack Compose UI displaying the sentence, interactive sliders with value labels, live percentage horizontal bars (greyed out for filtered words), and the "Pick 20 words" button with occurrence counts.
+#### [NEW] [RoastViewModel.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/RoastViewModel.kt)
+- Manages state using `StateFlow`: code input, selected style, streaming status, raw reply, parsed fields (Roast, Fix, Score), animated score counter, and errors.
+- Caches generative models and handles streaming execution via `generateContentStream()`.
 
-#### [NEW] [SamplerTest.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/test/java/com/parthee/cleanarchitecture/sampler/SamplerTest.kt)
-- Unit tests verifying:
-  1. Probabilities add up to 1.0.
-  2. Top-K = 1 always picks the highest scoring word ("flexible").
+#### [NEW] [RoastScreen.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/RoastScreen.kt)
+- UI with monospace input, "Roast me" button, FilterChips (`Plain`, `Persona`, `Persona + examples`), shareable dark Roast Card (6-line code limit, bold roast, fix block, animated color-coded score, footer), and Share button using `rememberGraphicsLayer()` and `FileProvider`.
+
+#### [NEW] [file_paths.xml](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/res/xml/file_paths.xml)
+- Defines cache path for image sharing.
+
+#### [MODIFY] [AndroidManifest.xml](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/AndroidManifest.xml)
+- Registers `FileProvider`.
+
+#### [MODIFY] [MainActivity.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/MainActivity.kt)
+- Sets content to `RoastScreen()`.
 
 ## Verification Plan
 
 ### Automated Tests
-- Run unit test `SamplerTest` via Gradle.
+- Build verification via Gradle (`app:assembleDebug`).
 
 ### Manual Verification
-- Review UI layout and interact with sliders and the "Pick 20 words" button.
+- Paste Kotlin code snippets in the UI, test all 3 FilterChip styles, observe streaming output & animated score, test the Share button image generation and share sheet.

@@ -1,8 +1,10 @@
-# Task Tracker - Sampling Playground
+# Task Tracker - Roast My Code Feature
 
-- [x] Create `Sampler.kt` with probability, shortlist (Top-K/Top-P), and pick logic
-- [x] Create `SamplingPlaygroundViewModel.kt` to manage state with StateFlow
-- [x] Create `SamplingPlaygroundScreen.kt` with sentence, sliders, live percentage bars, and "Pick 20 words" button
-- [x] Create `SamplerTest.kt` unit tests (probabilities sum to 1, Top-K 1 picks "flexible")
-- [x] Run unit tests and verify build
+- [x] Create `Prompts.kt` with custom persona and examples
+- [x] Create `RoastModel.kt` with Style enum and model factory
+- [x] Create `RoastViewModel.kt` with StateFlow, model caching, streaming, and parsing logic
+- [x] Create `file_paths.xml` and update `AndroidManifest.xml` for FileProvider image sharing
+- [x] Create `RoastScreen.kt` with monospace input, filter chips, shareable dark Roast Card, and graphics layer image sharing
+- [x] Update `MainActivity.kt` to load `RoastScreen()`
+- [x] Build app (`app:assembleDebug`) and verify
 - [x] Create walkthrough artifact

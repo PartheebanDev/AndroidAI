@@ -1,26 +1,32 @@
-# Walkthrough - Sampling Playground Feature
+# Walkthrough - Roast My Code Feature
 
-Implemented an interactive Sampling Playground screen that demonstrates LLM sampling parameters (Temperature, Top-K, Top-P nucleus sampling) for candidate next words without calling any live AI model.
+Implemented an interactive "Roast My Code" screen allowing developers to roast Kotlin code snippets using Firebase AI Logic, styled with customizable personas, animated color-coded scores, and one-tap image sharing.
 
 ## Changes
 
-### [Sampler Utility]
-#### [NEW] [Sampler.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/sampler/Sampler.kt)
-- Computes softmax probabilities with temperature scaling, filters words using Top-K and Top-P (nucleus sampling) shortlisting, and performs weighted random sampling (`pick`).
+### [Prompts & Models]
+#### [NEW] [Prompts.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/Prompts.kt)
+- Defines a savage, witty Principal Android Architect persona and two few-shot examples enforcing strict `Roast:`, `Fix:`, and `Score:` output formatting.
 
-### [ViewModel State Management]
-#### [NEW] [SamplingPlaygroundViewModel.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/sampler/SamplingPlaygroundViewModel.kt)
-- Manages UI state (`temperature`, `topK`, `topP`, `probabilities`, `shortlistStatus`, and `pickCounts`) using `StateFlow`.
+#### [NEW] [RoastModel.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/RoastModel.kt)
+- Defines `Style` enum (`PLAIN`, `PERSONA`, `EXAMPLES`) and a model factory function configuring system instructions per style.
 
-### [Compose UI Screen]
-#### [NEW] [SamplingPlaygroundScreen.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/sampler/SamplingPlaygroundScreen.kt)
-- Displays the prompt sentence, interactive sliders for sampling parameters with real-time value indicators, live percentage progress bars (greyed out when filtered by Top-K/Top-P), and a "Pick 20 words" button tracking sampling frequency.
+### [ViewModel & Parsing]
+#### [NEW] [RoastViewModel.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/RoastViewModel.kt)
+- Manages state via `StateFlow`, caches generative models, streams responses with `generateContentStream()`, parses labeled sections robustly, and animates score counters.
 
-### [Unit Tests]
-#### [NEW] [SamplerTest.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/test/java/com/parthee/cleanarchitecture/sampler/SamplerTest.kt)
-- Validates that probabilities sum to 1.0 and that Top-K = 1 consistently picks `"flexible"`.
+### [Compose UI & Image Sharing]
+#### [NEW] [RoastScreen.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/roast/RoastScreen.kt)
+- Features a monospace code editor, `FilterChip` style selectors, a dark shareable Roast Card (6-line code limit, bold roast, fix block, animated color-coded score), and a Share button capturing images with `rememberGraphicsLayer()` and sharing via `FileProvider`.
+
+### [Configuration]
+#### [NEW] [file_paths.xml](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/res/xml/file_paths.xml) & [MODIFY] [AndroidManifest.xml](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/AndroidManifest.xml)
+- Configures `FileProvider` for secure image sharing.
+
+#### [MODIFY] [MainActivity.kt](file:///Users/partheebandevaraj/AndroidStudioProjects/AndroidAI/app/src/main/java/com/parthee/cleanarchitecture/MainActivity.kt)
+- Loads `RoastScreen()`.
 
 ## Verification Results
 
-### Automated Tests
-- Executed `./gradlew test` (`:app:testDebugUnitTest`) — **3 tests passed successfully**.
+### Build Verification
+- Project built successfully (`app:assembleDebug` passed with 0 errors).
